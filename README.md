@@ -2,7 +2,7 @@
 
 ## Joy of React – Project II
 
-This project explores the implementation of a **common UI component**: a `<Toast>` message component.
+This project explores the implementation of a common UI component: a <Toast> message component. I completed it as part of Josh W. Comeau’s “The Joy of React” course, as a step in my journey to master React and deepen my understanding of modern front-end development.
 
 ![Screen recording showing 3 toast messages popping up from user input](./docs/toast-demo.gif)
 
