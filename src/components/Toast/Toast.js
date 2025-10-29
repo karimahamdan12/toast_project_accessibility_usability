@@ -8,7 +8,7 @@ import {
 } from 'react-feather';
 
 import VisuallyHidden from '../VisuallyHidden';
-
+import { ToastContext } from '../ToastProvider';
 import styles from './Toast.module.css';
 
 const ICONS_BY_VARIANT = {
@@ -18,18 +18,24 @@ const ICONS_BY_VARIANT = {
   error: AlertOctagon,
 };
 
-function Toast() {
+function Toast({id,variant,updateToastlist,children}) {
+  const className = `${styles.toast} ${styles[variant]}`;
+  const Icon =  ICONS_BY_VARIANT[variant];
+  const {deleteToast}=React.useContext(ToastContext);
+ 
   return (
-    <div className={`${styles.toast} ${styles.notice}`}>
+    <div className={className}>
       <div className={styles.iconContainer}>
-        <Info size={24} />
+        <Icon size={24} />
+      
       </div>
       <p className={styles.content}>
-        16 photos have been uploaded
+          <VisuallyHidden>{variant} -</VisuallyHidden>
+       {children}
       </p>
-      <button className={styles.closeButton}>
-        <X size={24} />
-        <VisuallyHidden>Dismiss message</VisuallyHidden>
+      <button className={styles.closeButton} onClick={()=>deleteToast(id)}>
+        <X size={24} aria-label="Dismiss icon" aria-live="off" />
+        
       </button>
     </div>
   );
